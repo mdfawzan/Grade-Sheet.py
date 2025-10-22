@@ -1,0 +1,52 @@
+This program defines a class UniversityScoreCard that calculates and displays grades for multiple subjects based on the marks scored by a student.
+It uses conditional statements to assign grades and then neatly prints a formatted student scorecard showing each subject, marks, and corresponding grade.
+
+
+Grade sheet::
+
+class UniversityScoreCard:
+    def get_grade(self, marks):
+        """Return grade based on marks."""
+        if 91 <= marks <= 100:
+            return "O"
+        elif 81 <= marks <= 90:
+            return "A+"
+        elif 71 <= marks <= 80:
+            return "A"
+        elif 61 <= marks <= 70:
+            return "B+"
+        elif 56 <= marks <= 60:
+            return "B"
+        elif 50 <= marks <= 55:
+            return "C"
+        elif 0 <= marks < 50:
+            return "F"
+        else:
+            return "Ab"  # Absent or invalid marks
+
+    def display_scorecard(self, subjects):
+        """Print scorecard with subject, marks, and grade."""
+        print("\n----- STUDENT SCORECARD -----")
+        print(f"{'Subject':<20}{'Marks':<10}{'Grade':<10}")
+        print("-" * 40)
+
+        for subject, marks in subjects:
+            grade = self.get_grade(marks)
+            print(f"{subject:<20}{marks:<10}{grade:<10}")
+
+        print("-" * 40)
+
+
+# Example usage
+subjects = [
+    ("DataCom & 5G", 95),
+    ("VLSI", 84),
+    ("Microprocessor", 72),
+    ("Digital Logic", 67),
+    ("Python Programing", 59),
+    
+]
+
+scorecard = UniversityScoreCard()
+scorecard.display_scorecard(subjects)
+
